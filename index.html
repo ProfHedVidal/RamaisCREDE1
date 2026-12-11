@@ -301,7 +301,9 @@ function applyFilter() {
 
 renderFilters();
 renderGroups();
+
+// Atualiza os cards em tempo real enquanto o usuário digita.
+document.getElementById("search").addEventListener("input", applyFilter);
 </script>
 </body>
 </html>
-Exibindo agenda_contatos_crede1_sem_pdf.html…
