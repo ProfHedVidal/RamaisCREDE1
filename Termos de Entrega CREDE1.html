@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Termos de Entrega · CREDE1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #060a14;
+  --panel: #0d1527;
+  --panel2: #121c33;
+  --line: #22314f;
+  --grid: rgba(120, 160, 255, 0.07);
+  --text: #e8effd;
+  --muted: #8d9dbf;
+  --accent: #35e0ff;
+  --accent2: #8f7bff;
+  --warn: #ffc857;
+  --glow: rgba(53, 224, 255, 0.35);
+  --font-display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --bg: #eef3fa; --panel: #ffffff; --panel2: #f2f6fc; --line: #cdd8ea;
+    --grid: rgba(40, 80, 160, 0.08); --text: #0c1830; --muted: #4f6189;
+    --accent: #0a78ad; --accent2: #5640e0; --warn: #9a6200;
+    --glow: rgba(10, 120, 173, 0.25);
+  }
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #eef3fa; --panel: #ffffff; --panel2: #f2f6fc; --line: #cdd8ea;
+  --grid: rgba(40, 80, 160, 0.08); --text: #0c1830; --muted: #4f6189;
+  --accent: #0a78ad; --accent2: #5640e0; --warn: #9a6200;
+  --glow: rgba(10, 120, 173, 0.25);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 15px;
+  line-height: 1.5;
+  padding-inline: 16px;
+  padding-block: 24px 48px;
+}
+.wrap { max-width: 1480px; margin-inline: auto; display: flex; flex-direction: column; gap: 20px; }
+
+header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; }
+h1 { margin: 0; font-size: clamp(26px, 4.4vw, 40px); font-weight: 700; letter-spacing: 0.01em; line-height: 1.1; }
+h1 span { color: var(--accent); }
+.sub { margin: 6px 0 0; color: var(--muted); font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.04em; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase;
+  border: 1px solid var(--line); background: var(--panel); color: var(--muted);
+  padding: 5px 10px; border-radius: 999px; cursor: default;
+}
+.chip b { color: var(--accent); font-weight: 500; }
+button.chip { cursor: pointer; }
+button.chip.active { border-color: var(--accent); color: var(--text); }
+
+.board { border: 1px solid var(--line); border-radius: 18px; background: var(--panel); padding: 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.board-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline; }
+.board-head h2 { margin: 0; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.board-head p { margin: 0; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.board-head .count { font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
+
+#search {
+  width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--panel2); color: var(--text); font-family: var(--font-display); font-size: 14px;
+}
+#search:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.scard {
+  text-align: left; cursor: pointer; border: 1px solid var(--line); border-radius: 12px; background: var(--panel2);
+  padding: 13px 14px; display: flex; flex-direction: column; gap: 6px; color: var(--text); font-family: inherit;
+  transition: border-color .12s, transform .12s, box-shadow .12s;
+}
+.scard:hover, .scard:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 8px 22px -12px var(--glow); transform: translateY(-1px); outline: none; }
+.scard-top { display: flex; justify-content: space-between; align-items: center; }
+.badge { font-family: var(--font-mono); font-size: 11px; color: var(--accent); }
+.scard h3 { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.25; }
+.sline { margin: 0; font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); }
+.sline b { color: var(--text); font-weight: 600; }
+.saddr { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.35; }
+.missing { color: var(--warn); }
+.empty-note { margin: 0; font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); font-style: italic; }
+
+.scard-info { cursor: default; }
+.scard-info:hover, .scard-info:focus-visible { border-color: var(--line); box-shadow: none; transform: none; }
+.ifields { margin: 2px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; }
+.ifields dt { margin: 0; font-family: var(--font-mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.ifields dd { margin: 0; font-family: var(--font-mono); font-size: 12.5px; color: var(--text); font-weight: 600; }
+
+footer { color: var(--muted); font-family: var(--font-mono); font-size: 12px; }
+
+/* overlay / termo */
+.overlay {
+  display: none; position: fixed; inset: 0; background: rgba(2, 6, 16, 0.78);
+  z-index: 1000; flex-direction: column; align-items: center; overflow-y: auto; padding: 28px 16px 60px;
+}
+.overlay.open { display: flex; }
+.overlay-bar {
+  position: sticky; top: 0; width: 100%; max-width: 760px; display: flex; gap: 10px; justify-content: center; margin-bottom: 16px; z-index: 2;
+}
+.overlay-bar button {
+  font-family: var(--font-display); font-weight: 600; font-size: 13.5px; letter-spacing: 0.03em;
+  border-radius: 999px; padding: 10px 20px; cursor: pointer; border: 1px solid var(--line);
+}
+#btnPrint { background: var(--accent); color: #04121a; border-color: var(--accent); }
+#btnClose { background: var(--panel); color: var(--text); }
+.print-hint {
+  width: 100%; max-width: 760px; text-align: center; margin: 0 0 14px; z-index: 2;
+  font-family: var(--font-mono); font-size: 11.5px; color: var(--muted);
+}
+
+.paper {
+  width: 100%; max-width: 760px; background: #ffffff; color: #111317; border-radius: 4px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.5); padding: 42px 48px 36px; font-family: "Times New Roman", Georgia, serif;
+}
+.paper .phead { display: flex; justify-content: center; margin-bottom: 14px; }
+.paper .phead img { height: 62px; }
+.paper .porg { text-align: center; font-size: 12.5px; line-height: 1.4; margin-bottom: 10px; }
+.paper .ptitle { text-align: center; font-weight: 700; font-size: 16px; letter-spacing: 0.3em; margin: 14px 0 16px; }
+.ptable { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+.ptable td { border: 1px solid #111; padding: 6px 9px; font-size: 13px; }
+.ptable td b { font-weight: 700; }
+.pfields { margin: 0 0 16px; font-size: 13.5px; }
+.pfields p { margin: 4px 0; }
+.pfields .fval { font-weight: 700; border-bottom: 1px solid #111; padding-bottom: 1px; min-width: 160px; display: inline-block; }
+.pdesc { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+.pdesc th, .pdesc td { border: 1px solid #111; padding: 9px 10px; font-size: 12.5px; text-align: center; }
+.pdesc th { font-weight: 700; }
+.pobs { font-size: 11.5px; text-align: justify; line-height: 1.5; border-top: 1px solid #111; padding-top: 10px; margin-bottom: 26px; }
+.prec { border: 1px solid #111; padding: 14px 16px 24px; }
+.prec .rtitle { text-align: center; font-weight: 700; font-size: 13px; margin-bottom: 46px; }
+.prec .sign { text-align: center; margin-bottom: 30px; }
+.prec .sign .ln { border-top: 1px solid #111; width: 340px; margin: 0 auto 4px; }
+.prec .sign span { font-size: 11.5px; }
+.pdate { text-align: left; font-size: 13px; margin-top: 18px; }
+.paper { position: relative; }
+.via-tag { position: absolute; top: 16px; right: 20px; font-family: "Times New Roman", Georgia, serif; font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+#paperStack .paper + .paper { margin-top: 26px; border-top: 2px dashed #9aa6bd; padding-top: 42px; }
+
+@media print {
+  .wrap { display: none !important; }
+  #overlay { position: static; inset: auto; background: #fff; padding: 0; display: block; overflow: visible; height: auto; }
+  #paperStack { display: block; }
+  .no-print { display: none !important; }
+  .paper { box-shadow: none; max-width: 100%; margin: 0 auto; break-inside: avoid; page-break-inside: avoid; }
+  #paperStack .paper + .paper { page-break-before: always; break-before: page; border-top: none; margin-top: 0; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Termos de <span>Entrega</span></h1>
+      <p class="sub">APARELHOS TELEFÔNICOS · CREDE 1 · CLIQUE NUMA ESCOLA PARA ABRIR O TERMO</p>
+    </div>
+    <div class="chips">
+      <span class="chip">Escolas <b>84</b></span>
+      <span class="chip">Municípios <b>8</b></span>
+      <span class="chip">Setores CREDE1 <b>6</b></span>
+    </div>
+  </header>
+
+  <section class="board">
+    <div class="board-head">
+      <h2>Buscar</h2>
+      <p>Por nome da escola, ramal, patrimônio ou endereço</p>
+    </div>
+    <input id="search" type="text" placeholder="Digite para filtrar…" autocomplete="off">
+    <div class="chips" id="cityFilters"></div>
+  </section>
+
+  <div id="groups"></div>
+
+  <footer>Dados extraídos de "Telefones Crede1 por município.ods" · CREDE 1 / SEDUC-CE · termo baseado no modelo TELEFONES_TERMOS</footer>
+</div>
+
+<div id="overlay" class="overlay" aria-hidden="true">
+  <div class="overlay-bar no-print">
+    <button id="btnPrint">Imprimir / salvar PDF</button>
+    <button id="btnClose">Fechar</button>
+  </div>
+  <p class="print-hint no-print">Na caixa de impressão, abra "Mais configurações" e desmarque "Cabeçalhos e rodapés" para o PDF sair sem URL e data no rodapé.</p>
+  <div id="paperStack"></div>
+</div>
+
+<script>
+const DATA = [{"n": 1, "cidade": "CREDE1", "tipo": "erb", "ramal": "31067881", "sn": "35903TCC05", "patrimonio": "8809", "setor": "CECOM", "mac": "EC74D7910BCE"}, {"n": 2, "cidade": "CREDE1", "tipo": "erb", "ramal": "31067882", "sn": "35903T3DE6", "patrimonio": "8810", "setor": "SOCIOEMOCIONAL", "mac": "EC74D7910BCE"}, {"n": 3, "cidade": "CREDE1", "tipo": "erb", "ramal": "31067883", "sn": "35903TB80E", "patrimonio": "8808", "setor": "SUPORTE TÉCNICO", "mac": "EC74D7910BCE"}, {"n": 4, "cidade": "CREDE1", "tipo": "erb", "ramal": "31067884", "sn": "35903T6314", "patrimonio": "8613", "setor": "CEDEA", "mac": "EC74D7910B36"}, {"n": 5, "cidade": "CREDE1", "tipo": "erb", "ramal": "31067885", "sn": "35903T77A5", "patrimonio": "8626", "setor": "CEGAF 2", "mac": "EC74D7910B36"}, {"n": 6, "cidade": "CREDE1", "tipo": "erb", "ramal": "31067886", "sn": "35903T60E2", "patrimonio": "8627", "setor": "RH", "mac": "EC74D7910B36"}, {"n": 1, "cidade": "Aquiraz", "ramal": "31066954", "mac": "EC74D7BAD14B", "patrimonio": "8137", "sn": "35804G2F81", "unidade": "EEMTI LIA SIDOU", "endereco": "RUA VIRGÍLIO COELHO, Nº 693 CENTRO – AQUIRAZ – CE", "tipo": "escola"}, {"n": 2, "cidade": "Aquiraz", "ramal": "31066957", "mac": "EC74D7BACFE2", "patrimonio": "8140", "sn": "35804G32D5", "unidade": "EEM TELINA MATOS PIRES", "endereco": "RUA FRANCISCO CÂMARA, 70 CENTRO – AQUIRAZ – CE", "tipo": "escola"}, {"n": 3, "cidade": "Aquiraz", "ramal": "31066959", "mac": "EC74D7BACFFD", "patrimonio": "8142", "sn": "35804GA29E", "unidade": "EEMTI PARQUE MARIA BERNARDO DE CASTRO", "endereco": "RUA ALUÍZIO DE CASTRO, S/N TAPUIO – AQUIRAZ – CE", "tipo": "escola"}, {"n": 4, "cidade": "Aquiraz", "ramal": "31066961", "mac": "EC74D7BAD145", "patrimonio": "8144", "sn": "35804G6FA0", "unidade": "EEEP PROFESSORA ALDA FAÇANHA", "endereco": "AV. NOSSA SENHORA DE LOURDES, S/N LAGOINHA - AQUIRAZ - CE", "tipo": "escola"}, {"n": 5, "cidade": "Caucaia", "ramal": "31066963", "mac": "EC74D7BAD11F", "patrimonio": "8129", "sn": "35804GB306", "unidade": "EEMTI ESTRELA TORQUATO", "endereco": "CENTREX - AV. PROFESSORA LETÍCIA MARQUES, 383 CAPUAN – CAUCAIA – CE", "tipo": "escola"}, {"n": 6, "cidade": "Caucaia", "ramal": "31066964", "mac": "EC74D7BAD129", "patrimonio": "8131", "sn": "35804G2F4E", "unidade": "EEMTI ROTARY CLUB SÃO MIGUEL", "endereco": "RUA SÃO LUCAS, S/N CONJ SÃO MIGUEL – CAUCAIA – CE", "tipo": "escola"}, {"n": 7, "cidade": "Caucaia", "ramal": "31066965", "mac": "EC74D7BAD136", "patrimonio": "8132", "sn": "35804GCB25", "unidade": "EEMTI ROMEU DE CASTRO MENEZES", "endereco": "AV. A, S/N CONJ. NOVA METRÓPOLE – CAUCAIA – CE", "tipo": "escola"}, {"n": 8, "cidade": "Caucaia", "ramal": "31066966", "mac": "EC74D7BAD01E", "patrimonio": "8133", "sn": "35804GAE06", "unidade": "EEMTI VICENTE ARRUDA", "endereco": "RUA JOSÉ CUSTÓDIO SAMPAIO, 147 PLANALTO – CAUCAIA – CE", "tipo": "escola"}, {"n": 9, "cidade": "Caucaia", "ramal": "31066967", "mac": "EC74D7BAD127", "patrimonio": "8134", "sn": "35804G2488", "unidade": "EEMTI JOSÉ MARIA PONTES DA ROCHA", "endereco": "RUA 1D, S/N PARQUE TABAPUÁ – CAUCAIA – CE", "tipo": "escola"}, {"n": 10, "cidade": "Caucaia", "ramal": "31066968", "mac": "EC74D7BAD139", "patrimonio": "8135", "sn": "35804G912D", "unidade": "EEFM ELIEZER DE FREITAS GUIMARÃES", "endereco": "RUA 145, S/N CONJ. NOVA METRÓPOLE – CAUCAIA – CE", "tipo": "escola"}, {"n": 11, "cidade": "Caucaia", "ramal": "31066969", "mac": "EC74D7BAD13E", "patrimonio": "8136", "sn": "35804G6F43", "unidade": "EEMTI DOM ALOÍSIO LORSCHEIDER", "endereco": "AV. CONTORNO OESTE, S/N CONJ. NOVA METRÓPOLE – CAUCAIA – CE", "tipo": "escola"}, {"n": 12, "cidade": "Caucaia", "ramal": "31066970", "mac": "EC74D7F70D04", "patrimonio": "8124", "sn": "36201Q30DA", "unidade": "EEMTI JOSÉ ALEXANDRE", "endereco": "RUA JOAQUIM GASPAR DE OLIVEIRA, Nº 135 CAPUÃ – CAUCAIA – CE", "tipo": "escola"}, {"n": 13, "cidade": "Caucaia", "ramal": "31066971", "mac": "EC74D7F70D14", "patrimonio": "8123", "sn": "36201QE314", "unidade": "EEM EDSON CORREA", "endereco": "ESTRADA DO ICARAÍ – KM 02 CURICACA – CAUCAIA – CE", "tipo": "escola"}, {"n": 14, "cidade": "Caucaia", "ramal": "31066972", "mac": "EC74D7F70D05", "patrimonio": "8121", "sn": "36201Q49FC", "unidade": "EEM BRANCA CARNEIRO DE MENDONÇA", "endereco": "AV. EDSON DA MOTA CORREA - PRAÇA DA MATRIZ, Nº 666 - CENTRO – CAUCAIA – CE", "tipo": "escola"}, {"n": 15, "cidade": "Caucaia", "ramal": "31066973", "mac": "EC74D7F70D48", "patrimonio": "8122", "sn": "36201Q30A2", "unidade": "EEM ALICE MOREIRA DE OLIVEIRA", "endereco": "RUA HENRIQUE MARTINS, 250 SÍTIOS NOVOS – CAUCAIA – CE - 61695-000", "tipo": "escola"}, {"n": 16, "cidade": "Caucaia", "ramal": "31066974", "mac": "EC74D7F70D63", "patrimonio": "8125", "sn": "36201Q7C1F", "unidade": "LICEU DE CAUCAIA", "endereco": "RUA ARAQUÉM, Nº 1100 PARQUE POTIRA – CAUCAIA – CE", "tipo": "escola"}, {"n": 17, "cidade": "Caucaia", "ramal": "31066975", "mac": "EC74D7F70D38", "patrimonio": "8126", "sn": "36201Q1198", "unidade": "EEMTI PRES. JOSÉ SARNEY", "endereco": "AV. CENTRAL OESTE, 262 CONJ. ARATURI – CAUCAIA – CE", "tipo": "escola"}, {"n": 18, "cidade": "Caucaia", "ramal": "31066976", "mac": "EC74D7F70D3A", "patrimonio": "8127", "sn": "36201QD2D3", "unidade": "EEMTI PROFª IRACI PEREIRA DE ALCÂNTARA", "endereco": "AV. CENTRAL, S/N PLANALTO ICARAÍ", "tipo": "escola"}, {"n": 19, "cidade": "Caucaia", "ramal": "31066977", "mac": "EC74D7F70D32", "patrimonio": "8128", "sn": "36201Q3934", "unidade": "EEMTI PROFª IRACI PEREIRA DE ALCÂNTARA (ANEXO)", "endereco": "AV. CENTRAL, Nº 2755 ICARAÍ – CAUCAIA", "tipo": "escola"}, {"n": 20, "cidade": "Caucaia", "ramal": "31066978", "mac": "EC74D7F70C8D", "patrimonio": "8115", "sn": "36201QA015", "unidade": "EEMTI MARIA ZENÓBIA RODRIGUES BRAGA", "endereco": "AV. DAS DUNAS, S/N – CUMBUCO – CAUCAIA – CE", "tipo": "escola"}, {"n": 21, "cidade": "Caucaia", "ramal": "31066979", "mac": "EC74D7F70D26", "patrimonio": "8116", "sn": "36201QDCD7", "unidade": "EEEP PROFESSORA MARLY FERREIRA MARTINS", "endereco": "RUA NW, Nº 03 – CONTORNO OESTE CONJ. ARATURI – CAUCAIA – CE", "tipo": "escola"}, {"n": 22, "cidade": "Caucaia", "ramal": "31066980", "mac": "EC74D7F70D57", "patrimonio": "8114", "sn": "36201Q2F91", "unidade": "EEEP PROF. ANTONIO VALMIR", "endereco": "RUA CEL. CORREIA, S/N, BR 222 KM 08 – CAUCAIA – CE", "tipo": "escola"}, {"n": 23, "cidade": "Caucaia", "ramal": "31066981", "mac": "EC74D7F70D5D", "patrimonio": "8113", "sn": "36201QCE31", "unidade": "CEJA PROFª RAQUEL CASTRO E SILVA DE MIRANDA", "endereco": "RUA JOSÉ DA ROCHA SALES, 183 CENTRO – CAUCAIA – CE", "tipo": "escola"}, {"n": 24, "cidade": "Caucaia", "ramal": "31066982", "mac": "EC74D7F70D36", "patrimonio": "8120", "sn": "36201QA854", "unidade": "CENTRO CEARENSE DE IDIOMAS - CCI", "endereco": "SHOPPING IANDÉ - CAUCAIA, AV. EDSON DA MOTA CORREA, 620 - CAUCAIA – CE", "tipo": "escola"}, {"n": 25, "cidade": "Caucaia", "ramal": "31066983", "mac": "EC74D7F70D33", "patrimonio": "8118", "sn": "36201QCEFE", "unidade": "ESCOLA INDÍGENA TAPEBA DO TRILHO", "endereco": "RUA DO TRILHO, 4001 ALDEIA INDÍGENA TAPEBA DO TRILHO", "tipo": "escola"}, {"n": 26, "cidade": "Caucaia", "ramal": "31066984", "mac": "EC74D7F70C73", "patrimonio": "8119", "sn": "36201Q9C3E", "unidade": "ESC IND ÍNDIOS TAPEBA", "endereco": "AV. CEL ALFREDO MIRANDA, S/N LAGOA DOS TAPEBAS II", "tipo": "escola"}, {"n": 27, "cidade": "Caucaia", "ramal": "31066985", "mac": "EC74D7F70CFF", "patrimonio": "8117", "sn": "36201Q8A27", "unidade": "ESC. INDÍGENA MARCELINO ALVES DE MATOS", "endereco": "R. ANTONIO EDSON DA COSTA, Nº 20, KM 8 PARQUE POTIRA – CE, 61600-004, BR 020 KM 8 ALDEIA INDÍGENA SOBRADINHO", "tipo": "escola"}, {"n": 28, "cidade": "Caucaia", "ramal": "31066986", "mac": "EC74D7D39E15", "patrimonio": "8151", "sn": "35A03KA05E", "unidade": "ESC. INDÍGENA NARCISIO FERREIRA MATOS", "endereco": "RUA CORONEL ALFREDO MIRANDA, 252 CAPUAN", "tipo": "escola"}, {"n": 29, "cidade": "Caucaia", "ramal": "31066987", "mac": "EC74D7BAD47E", "patrimonio": "8152", "sn": "35804G33DB", "unidade": "ESCOLA INDÍGENA TAPEBA CAPOEIRA", "endereco": "RUA 05 DE MARÇO, PE. JULIO MARIA, 61610-000", "tipo": "escola"}, {"n": 30, "cidade": "Caucaia", "ramal": "31066988", "mac": "EC74D7D39E13", "patrimonio": "8147", "sn": "35A03K4F45", "unidade": "ESCOLA INDÍGENA TAPEBA DE CAPUAN", "endereco": "TRAV. JOAQUIM GASPAR DE OLIVEIRA, 39 CAPUAN", "tipo": "escola"}, {"n": 31, "cidade": "Caucaia", "ramal": "31066989", "mac": "EC74D7BAD394", "patrimonio": "8149", "sn": "35804G2CEA", "unidade": "ESC IND TAPEBA AMÉLIA DOMINGOS", "endereco": "RUA VICENTE RIBEIRO, S/N ALDEIA JARDIM DO AMOR", "tipo": "escola"}, {"n": 32, "cidade": "Caucaia", "ramal": "31066990", "mac": "EC74D7D39E0A", "patrimonio": "8150", "sn": "35A03KB481", "unidade": "ESCOLA INDÍGENA VILA DOS CACOS", "endereco": "RUA DO CACO - 09/ COITÉ PEDREIRAS - 61600-000", "tipo": "escola"}, {"n": 33, "cidade": "Caucaia", "ramal": "31066991", "mac": "EC74D7BAD2B2", "patrimonio": "8148", "sn": "35804G68E2", "unidade": "ESCOLA INDÍGENA DA PONTE", "endereco": "RUA CACIQUE ALBERTO, 68 PQ. S. GERARDO BR 222 KM 7", "tipo": "escola"}, {"n": 34, "cidade": "Caucaia", "ramal": "31066992", "mac": "EC74D7BAD265", "patrimonio": "8146", "sn": "35804G8906", "unidade": "ESCOLA INDÍGENA ANAMA TAPEBA", "endereco": "AV. PROFESSORA LETICIA MARQUES CAVALCANTE, S/N CAPUAN/CAUCAIA", "tipo": "escola"}, {"n": 35, "cidade": "Caucaia", "ramal": "31066993", "mac": "EC74D7BAD29D", "patrimonio": "8145", "sn": "35804GF105", "unidade": "ESC IND DIREITO DE APRENDER DO POVO ANACÉ", "endereco": "RODOVIA ESTRUTURANTE CE 085, KM 13 RESERVA INDÍGENA TABA DOS ANACÉ, RUA JATOBÁ S/N", "tipo": "escola"}, {"n": 36, "cidade": "Caucaia", "ramal": "31066994", "mac": "EC74D7BAD2E3", "patrimonio": "8108", "sn": "35804GBD5A", "unidade": "ESCOLA INDÍGENA ANACÉ JOAQUIM DA ROCHA FRANCO", "endereco": "RUA JOAQUIM DA ROCHA, 43 PITOMBEIRAS-GRANDE ALDEIA KAUYPE", "tipo": "escola"}, {"n": 37, "cidade": "Eusébio", "ramal": "31066995", "mac": "EC74D7BAD1B8", "patrimonio": "8106", "sn": "35804G81D9", "unidade": "EEFM ANA BEZERRA DE SÁ", "endereco": "RUA AIRTON SENA, Nº 130 CENTRO – EUSÉBIO – CE", "tipo": "escola"}, {"n": 38, "cidade": "Eusébio", "ramal": "31066996", "mac": "EC74D7BAD1DC", "patrimonio": "8107", "sn": "35804G8981", "unidade": "EEMTI MANUEL FERREIRA DA SILVA", "endereco": "RUA ELIEZER PARRIÃO, Nº 105 MANGABEIRA – EUSÉBIO – CE", "tipo": "escola"}, {"n": 39, "cidade": "Eusébio", "ramal": "31066998", "mac": "EC74D7BAD57B", "patrimonio": "8101", "sn": "35804G4166", "unidade": "EEEP EUSÉBIO DE QUEIROZ", "endereco": "AV. MARIA TEIXEIRA JOCA, S/N – EUSÉBIO – CE", "tipo": "escola"}, {"n": 40, "cidade": "Itaitinga", "ramal": "31067308", "mac": "EC74D7BAD597", "patrimonio": "8110", "sn": "35804G7B09", "unidade": "EEFM ALOISIO LEO ARLINDO LORSCHEIDER (EPPL - ESCOLA PARA PESSOAS PRIVADAS DE LIBERDADE)", "endereco": "BR 116 KM 17, S/N - PEDRAS - ITAITINGA – CE", "tipo": "escola"}, {"n": 41, "cidade": "Itaitinga", "ramal": "31067309", "mac": "EC74D7BAD482", "patrimonio": "8097", "sn": "35804G6375", "unidade": "EEEPPL DE ITAITINGA (UNIDADE PRISIONAL DE ENSINO UPECT)", "endereco": "COMPLEXO PENITENCIÁRIO ESTADUAL ITAITINGA II, BR 116 KM 27", "tipo": "escola"}, {"n": 42, "cidade": "Maracanaú", "ramal": "31067310", "mac": "EC74D7BAD1A0", "patrimonio": "8098", "sn": "35804GA300", "unidade": "EEMTI ADAHIL BARRETO CAVALCANTE", "endereco": "AV. VER. EDMILSON MARQUES, S/N - TIMBÓ, MARACANAÚ - CE, 61936-490 CONJ. TIMBÓ – MARACANAÚ – CE", "tipo": "escola"}, {"n": 43, "cidade": "Maracanaú", "ramal": "31067311", "mac": "EC74D7BAD244", "patrimonio": "8099", "sn": "35804G0AA6", "unidade": "EEMTI ALBANIZA ROCHA SARASATE", "endereco": "TRAV. ANTONIO JUSTA, S/N ALTO DA MANGUEIRA – MARACANAÚ – CE", "tipo": "escola"}, {"n": 44, "cidade": "Maracanaú", "ramal": "31067312", "mac": "EC74D7BAD556", "patrimonio": "8100", "sn": "35804G8BA2", "unidade": "EEMTI CARNEIRO DE MENDONÇA", "endereco": "RUA PROFESSOR JOSÉ HENRIQUE DA SILVA, 4891 HORTO FLORESTAL – MARACANAÚ – CE", "tipo": "escola"}, {"n": 45, "cidade": "Maracanaú", "ramal": "31067313", "mac": "EC74D7BAD3DC", "patrimonio": "8064", "sn": "35804G8A3C", "unidade": "EEMTI PROF. CLODOALDO PINTO", "endereco": "AVENIDA CONTORNO NORTE (ANTIGA AV. I), Nº 99, JEREISSATI I, MARACANAÚ CEP 61936-000 CONJ. JEREISSATI I – MARACANAÚ – CE", "tipo": "escola"}, {"n": 46, "cidade": "Maracanaú", "ramal": "31067314", "mac": "EC74D7BACFAF", "patrimonio": "8062", "sn": "35804GB3AE", "unidade": "EEMTI JOSÉ DE BORBA VASCONCELOS", "endereco": "AV. CONTORNO SUL, S/N CONJ. INDUSTRIAL", "tipo": "escola"}, {"n": 47, "cidade": "Maracanaú", "ramal": "31067315", "mac": "EC74D7BAD450", "patrimonio": "8063", "sn": "35804G9D1F", "unidade": "EEMTI PROF ANTÔNIO MARTINS FILHO", "endereco": "AV. III, S/N CONJ. JEREISSATI I – MARACANAÚ – CE", "tipo": "escola"}, {"n": 48, "cidade": "Maracanaú", "ramal": "31067316", "mac": "EC74D7BAD3B5", "patrimonio": "8061", "sn": "35804G00A5", "unidade": "EEMTI PROF EDMILSON PINHEIRO", "endereco": "AV. XII, SETOR E, CONJ. JEREISSATI II – MARACANAÚ – CE", "tipo": "escola"}, {"n": 49, "cidade": "Maracanaú", "ramal": "31067317", "mac": "EC74D7BAD3B4", "patrimonio": "8023", "sn": "35804GE1A6", "unidade": "EEM JOSÉ MILTON DE VASCONCELOS DIAS", "endereco": "AV. CENTRAL, S/N CONJ. ACARACUZINHO", "tipo": "escola"}, {"n": 50, "cidade": "Maracanaú", "ramal": "31067318", "mac": "EC74D7BAD3CB", "patrimonio": "8021", "sn": "35804G5BCC", "unidade": "3º COL. DA POL. MIL. DO CEARÁ TENENTE MÁRIO LIMA", "endereco": "RUA FRANCISCO FIRMINO, Nº 293 CENTRO", "tipo": "escola"}, {"n": 51, "cidade": "Maracanaú", "ramal": "31067319", "mac": "EC74D7BAD326", "patrimonio": "8022", "sn": "35804GF009", "unidade": "COLÉGIO ESTADUAL RUI BARBOSA", "endereco": "RUA JOSÉ JANUÁRIO PINTO", "tipo": "escola"}, {"n": 52, "cidade": "Maracanaú", "ramal": "31067320", "mac": "EC74D7BAD4EC", "patrimonio": "8020", "sn": "35804G694D", "unidade": "LICEU PROF. OSCAR RODRIGUES", "endereco": "R. LUIZ GONZAGA HONÓRIO DE ABREU, Nº 50 PIRATININGA, MARACANAÚ - CE, 61905-160", "tipo": "escola"}, {"n": 53, "cidade": "Maracanaú", "ramal": "31067321", "mac": "EC74D7BAD495", "patrimonio": "8019", "sn": "35804G1C88", "unidade": "EEM EUDES VERAS", "endereco": "SIQUEIRA CAMPOS, 601 - SIQUEIRA II CEP: 61923-115", "tipo": "escola"}, {"n": 54, "cidade": "Maracanaú", "ramal": "31067322", "mac": "EC74D7BAD4E5", "patrimonio": "8017", "sn": "35804GE320", "unidade": "EEFM PROFESSOR FLÁVIO PONTE", "endereco": "R. BEATRIZ CALIXTO, 305 - PAJUÇARA, MARACANAÚ - CE, 61932-340", "tipo": "escola"}, {"n": 55, "cidade": "Maracanaú", "ramal": "31067323", "mac": "EC74D7BAD267", "patrimonio": "8018", "sn": "35804G43DC", "unidade": "EEEP MARIA CARMEM VIEIRA MOREIRA", "endereco": "RUA MARIA FERREIRA, Nº 150 PAJUÇARA - 61932-810", "tipo": "escola"}, {"n": 56, "cidade": "Maracanaú", "ramal": "31067324", "mac": "EC74D7BAD3BB", "patrimonio": "8016", "sn": "35804GA224", "unidade": "EEEP GOV. LUIZ GONZAGA FONSECA MOTA", "endereco": "AV. X, SETOR D, S/N CONJ. JEREISSATI I – MARACANAÚ – CE", "tipo": "escola"}, {"n": 57, "cidade": "Maracanaú", "ramal": "31067325", "mac": "EC74D7BAD36B", "patrimonio": "8015", "sn": "35804G160B", "unidade": "ESCOLA INDÍGENA CHUÍ", "endereco": "RUA PROFESSOR JOSÉ HENRIQUE DA SILVA, Nº 5888, OLHO D'ÁGUA - 61909-100 - MARACANAÚ – CE", "tipo": "escola"}, {"n": 58, "cidade": "Maracanaú", "ramal": "31067326", "mac": "EC74D7BAD1C9", "patrimonio": "8012", "sn": "35804G8969", "unidade": "CENTRO DE IDIOMAS DE MARACANAÚ CCI", "endereco": "AVENIDA CARLOS JEREISSATI, 100, LJ 312/313 CENTRO, 61900-225", "tipo": "escola"}, {"n": 59, "cidade": "Maranguape", "ramal": "31067327", "mac": "EC74D7BAD4DC", "patrimonio": "8013", "sn": "35804GF3E2", "unidade": "EEMTI EUNICE WEAVER", "endereco": "AV. SENADOR ALMIR PINTO, KM 15, BAIRRO CÔNEGO RAIMUNDO PINTO, MARANGUAPE, CEP 62945-005. PAU CERRADO – MARANGUAPE – CE", "tipo": "escola"}, {"n": 60, "cidade": "Maranguape", "ramal": "31067328", "mac": "EC74D7BAD113", "patrimonio": "8014", "sn": "35804G53FF", "unidade": "EEMTI ANCHIETA", "endereco": "RUA ANTÔNIO GOMES BESSA, Nº 60 NOVO MARANGUAPE – MARANGUAPE – CE", "tipo": "escola"}, {"n": 61, "cidade": "Maranguape", "ramal": "31067329", "mac": "EC74D7BACFA5", "patrimonio": "8078", "sn": "35804GA690", "unidade": "EEFM ANTONIO MARQUES DE ABREU", "endereco": "RUA MANOEL GUEDES MARTINS, Nº 1076 ITAPEBUÇU – MARANGUAPE – CE", "tipo": "escola"}, {"n": 62, "cidade": "Maranguape", "ramal": "31067330", "mac": "EC74D7BAD214", "patrimonio": "8079", "sn": "35804G7C60", "unidade": "EEFM LUIZ GIRÃO", "endereco": "AV. TABATINGA, S/N TABATINGA – MARANGUAPE – CE", "tipo": "escola"}, {"n": 63, "cidade": "Maranguape", "ramal": "31067331", "mac": "EC74D7BAD1AC", "patrimonio": "8077", "sn": "35804GFE05", "unidade": "EEMTI CAIC SENADOR CARLOS JEREISSATI", "endereco": "RUA ANTÔNIO TEIXEIRA, S/N NOVO MARANGUAPE – MARANGUAPE – CE", "tipo": "escola"}, {"n": 64, "cidade": "Maranguape", "ramal": "31067332", "mac": "EC74D7BAD5E6", "patrimonio": "8080", "sn": "35804G0833", "unidade": "EEMTI ANTÔNIO LUIS COELHO", "endereco": "RUA DO COMÉRCIO, S/N AMANARI – MARANGUAPE – CE", "tipo": "escola"}, {"n": 65, "cidade": "Maranguape", "ramal": "31067333", "mac": "EC74D7F6FF2C", "patrimonio": "8007", "sn": "36201Q11B7", "unidade": "EEEP SALABERGA TORQUATO GOMES DE MATOS", "endereco": "AV. MARTA MARIA CARVALHO NOJOZA, S/N - OUTRA BANDA, MARANGUAPE - CE, MORORÓ – MARANGUAPE – CE", "tipo": "escola"}, {"n": 66, "cidade": "Maranguape", "ramal": "31067334", "mac": "EC74D7F6FF3D", "patrimonio": "8009", "sn": "36201Q5FA2", "unidade": "CENTRO CEARENSE DE IDIOMAS - CCI", "endereco": "RUA CORONEL ANTÔNIO BOTELHO DE SOUSA, 254 - CENTRO - MARANGUAPE - 61940-005", "tipo": "escola"}, {"n": 5, "cidade": "Aquiraz", "ramal": "31066955", "mac": "", "patrimonio": "", "sn": "", "unidade": "EEMTI RAIMUNDO TOMÁZ", "endereco": "RUA JOSÉ CARLOS GADELHA, 790 TAPERA – AQUIRAZ – CE", "tipo": "escola"}, {"n": 6, "cidade": "Aquiraz", "ramal": "31066956", "mac": "", "patrimonio": "", "sn": "", "unidade": "EEMTI CEL. OSVALDO STUDART", "endereco": "RUA CEL. OSVALDO STUDART, Nº 117 IGUAPE – AQUIRAZ – CE, CEP 61700-000", "tipo": "escola"}, {"n": 7, "cidade": "Aquiraz", "ramal": "31066958", "mac": "", "patrimonio": "", "sn": "", "unidade": "EEM MANOEL SENHOR FILHO", "endereco": "RUA RUFINO CORREA DE ASSUNÇÃO, Nº 70 SERPA – AQUIRAZ – CE", "tipo": "escola"}, {"n": 8, "cidade": "Aquiraz", "ramal": "31066960", "mac": "", "patrimonio": "", "sn": "", "unidade": "EEMTI FCO NAILTON CAVALCANTE DE LIMA", "endereco": "LOTEAMENTO LEQUERTE, S/N CAMARÁ – AQUIRAZ – CE", "tipo": "escola"}, {"n": 9, "cidade": "Aquiraz", "ramal": "31066962", "mac": "", "patrimonio": "", "sn": "", "unidade": "ESCOLA INDÍGENA JENIPAPO KANIDÉ", "endereco": "LAGOA ENCANTADA, S/N IGUAPE – AQUIRAZ – CE", "tipo": "escola"}, {"n": 40, "cidade": "Eusébio", "ramal": "31066997", "mac": "", "patrimonio": "", "sn": "", "unidade": "EEM PROFESSORA FRANCISCA LINHARES DE SOUSA", "endereco": "R. EDUARDO SÁ, 383-725 JABUTI – EUSÉBIO – CE, 61760-000", "tipo": "escola"}, {"n": 1, "cidade": "Guaiúba", "ramal": "31066999", "mac": "", "patrimonio": "", "sn": "", "unidade": "EEMTI JOSÉ TRISTÃO FILHO", "endereco": "RUA DO CARMO, 100 CENTRO – GUAIÚBA – CE, 61890-000", "tipo": "escola"}, {"n": 2, "cidade": "Guaiúba", "ramal": "31067303", "mac": "", "patrimonio": "", "sn": "", "unidade": "EEEP JOSÉ IVANILTON NOCRATO", "endereco": "RUA SINVAL LEITÃO, S/N ESTRADA TAMBOATÁ – GUAIÚBA – CE", "tipo": "escola"}, {"n": 42, "cidade": "Itaitinga", "ramal": "31067304", "mac": "", "patrimonio": "", "sn": "", "unidade": "EEMTI ANTÔNIO GERALDO DE LIMA", "endereco": "PREF. ISAC NEWTON CAMPOS, Nº 337 PARQUE ANTONIO MIGUEL – ITAITINGA – CE", "tipo": "escola"}, {"n": 43, "cidade": "Itaitinga", "ramal": "31067305", "mac": "", "patrimonio": "", "sn": "", "unidade": "EEMTI PERBOYRE E SILVA", "endereco": "BR 116 KM 17, S/N PEDRAS – ITAITINGA – CE", "tipo": "escola"}, {"n": 44, "cidade": "Itaitinga", "ramal": "31067306", "mac": "", "patrimonio": "", "sn": "", "unidade": "EEMTI RAUL TAVARES CAVALCANTE", "endereco": "AV. DEP. PAULINO ROCHA, Nº 3238 GERERAÚ – ITAITINGA – CE", "tipo": "escola"}, {"n": 45, "cidade": "Itaitinga", "ramal": "31067307", "mac": "", "patrimonio": "", "sn": "", "unidade": "EEEP PROFº FCº ARISTÓTELES DE SOUSA", "endereco": "RUA BOA ESPERANÇA, S/N PONTA DA SERRA – ITAITINGA – CE", "tipo": "escola"}, {"n": 1, "cidade": "Pacatuba", "ramal": "31067335", "mac": "", "patrimonio": "", "sn": "", "unidade": "EEMTI CASIMIRO LEITE DE OLIVEIRA", "endereco": "RUA SÉRGIO PROTASIO DA SILVA, 44 SÃO JOSÉ – PACATUBA – CE, 61802-200", "tipo": "escola"}, {"n": 2, "cidade": "Pacatuba", "ramal": "31067336", "mac": "", "patrimonio": "", "sn": "", "unidade": "EEMTI DES. RAIMUNDO CARVALHO LIMA", "endereco": "AV. XV, S/N CONJ. JEREISSATI – PACATUBA – CE", "tipo": "escola"}, {"n": 3, "cidade": "Pacatuba", "ramal": "31067337", "mac": "", "patrimonio": "", "sn": "", "unidade": "EEFM DEP. FAUSTO AGUIAR ARRUDA", "endereco": "RUA XXVI, S/N – SETOR H CONJ. JEREISSATI III – PACATUBA – CE", "tipo": "escola"}, {"n": 4, "cidade": "Pacatuba", "ramal": "31067338", "mac": "", "patrimonio": "", "sn": "", "unidade": "EEEP PROFª LUIZA DE TEODORO VIEIRA", "endereco": "AV. XXV, S/N CONJ. JEREISSATI III – PACATUBA – CE", "tipo": "escola"}, {"n": 5, "cidade": "Pacatuba", "ramal": "31067339", "mac": "", "patrimonio": "", "sn": "", "unidade": "EEEP RAIMUNDO CÉLIO RODRIGUES", "endereco": "AV. DR. MENDEL STEINBRUSH, 6615 MONGUBA – PACATUBA – CE", "tipo": "escola"}, {"n": 6, "cidade": "Pacatuba", "ramal": "31067340", "mac": "", "patrimonio": "", "sn": "", "unidade": "ESCOLA INDÍGENA ITÁ-ARA", "endereco": "CE-060, 7240-7396 MONGUBA – PACATUBA – CE, 61800-000", "tipo": "escola"}];
+const CITIES = ["CREDE1", "Aquiraz", "Caucaia", "Eusébio", "Itaitinga", "Maracanaú", "Pacatuba", "Guaiúba", "Maranguape"];
+
+const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+
+function cityCount() {
+  const m = {};
+  CITIES.forEach(c => { m[c] = 0; });
+  DATA.forEach(r => { m[r.cidade] = (m[r.cidade]||0) + 1; });
+  return m;
+}
+
+function renderFilters() {
+  const counts = cityCount();
+  const wrap = document.getElementById("cityFilters");
+  const allBtn = document.createElement("button");
+  allBtn.className = "chip active"; allBtn.textContent = "Todos"; allBtn.dataset.city = "";
+  wrap.appendChild(allBtn);
+  CITIES.forEach(city => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.dataset.city = city;
+    b.innerHTML = city + " <b>" + counts[city] + "</b>";
+    wrap.appendChild(b);
+  });
+  wrap.addEventListener("click", e => {
+    const b = e.target.closest("button.chip");
+    if (!b) return;
+    wrap.querySelectorAll("button.chip").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    activeCity = b.dataset.city;
+    applyFilter();
+  });
+}
+
+let activeCity = "";
+
+function renderGroups() {
+  const groups = document.getElementById("groups");
+  const byCity = {};
+  CITIES.forEach(c => { byCity[c] = []; });
+  DATA.forEach(r => { (byCity[r.cidade] = byCity[r.cidade] || []).push(r); });
+  CITIES.forEach(city => {
+    const section = document.createElement("section");
+    section.className = "board city-group";
+    section.dataset.city = city;
+    const list = byCity[city];
+    section.dataset.empty = list.length ? "0" : "1";
+    const unit = city === "CREDE1" ? " setor(es)" : " escola(s)";
+    section.innerHTML =
+      '<div class="board-head"><h2>' + city + '</h2><p class="count">' + list.length + unit + '</p></div>' +
+      (list.length ? '<div class="cards-grid"></div>' : '<p class="empty-note">Nenhum ramal cadastrado ainda nesta aba.</p>');
+    const grid = section.querySelector(".cards-grid");
+    list.forEach(r => {
+      if (r.tipo === "erb") {
+        const card = document.createElement("div");
+        card.className = "scard scard-info";
+        card.dataset.n = r.n;
+        card.dataset.search = (r.setor + " " + r.ramal + " " + r.patrimonio + " " + r.sn).toLowerCase();
+        card.innerHTML =
+          '<div class="scard-top"><span class="badge">#' + r.n + '</span><span class="badge">CREDE1</span></div>' +
+          '<h3>' + r.setor + '</h3>' +
+          '<dl class="ifields">' +
+          '<dt>Ramal</dt><dd>' + (r.ramal || '—') + '</dd>' +
+          '<dt>S/N</dt><dd>' + (r.sn || 'a preencher') + '</dd>' +
+          '<dt>Patrimônio</dt><dd>' + (r.patrimonio || '—') + '</dd>' +
+          '<dt>Setor Telefone</dt><dd>' + r.setor + '</dd>' +
+          '</dl>';
+        grid.appendChild(card);
+        return;
+      }
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "scard";
+      card.dataset.n = r.n;
+      card.dataset.search = (r.unidade + " " + r.ramal + " " + r.endereco + " " + r.cidade + " " + r.patrimonio).toLowerCase();
+      card.innerHTML =
+        '<div class="scard-top"><span class="badge">#' + r.n + '</span><span class="badge">' + city + '</span></div>' +
+        '<h3>' + r.unidade + '</h3>' +
+        '<p class="sline">Ramal <b>' + (r.ramal || '—') + '</b></p>' +
+        '<p class="saddr">' + r.endereco + '</p>' +
+        (r.sn ? '' : '<p class="sline missing">S/N a preencher</p>');
+      card.addEventListener("click", () => openTermo(r));
+      grid.appendChild(card);
+    });
+    groups.appendChild(section);
+  });
+}
+
+function applyFilter() {
+  const q = document.getElementById("search").value.trim().toLowerCase();
+  document.querySelectorAll(".city-group").forEach(group => {
+    const cityMatches = !activeCity || group.dataset.city === activeCity;
+    if (group.dataset.empty === "1") {
+      group.style.display = (cityMatches && !q) ? "" : "none";
+      return;
+    }
+    let visibleCount = 0;
+    group.querySelectorAll(".scard").forEach(card => {
+      const match = cityMatches && (!q || card.dataset.search.includes(q));
+      card.style.display = match ? "" : "none";
+      if (match) visibleCount++;
+    });
+    group.style.display = visibleCount ? "" : "none";
+  });
+}
+
+const LOGO_IMG = "<img src=\"data:image/png;base64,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\" alt=\"Governo do Estado do Ceará\">";
+
+function paperMarkup(viaLabel) {
+  return '<div class="via-tag">' + viaLabel + '</div>' +
+    '<div class="phead">' + LOGO_IMG + '</div>' +
+    '<div class="porg">' +
+    'COORDENADORIA REGIONAL DE DESENVOLVIMENTO DA EDUCAÇÃO – CREDE 1<br>' +
+    'CEGAF 1 – CÉLULA DE GESTÃO ADMINISTRATIVA FINANCEIRO' +
+    '</div>' +
+    '<div class="ptitle">T E R M O&nbsp; D E&nbsp; R E C E B I M E N T O</div>' +
+    '<table class="ptable">' +
+    '<tr><td width="140"><b>Entrega:</b></td><td>CREDE 1</td></tr>' +
+    '<tr><td><b>Unidade Escolar:</b></td><td data-f="unidade"></td></tr>' +
+    '<tr><td><b>Material:</b></td><td>APARELHO TELEFÔNICO COM FONTE DE ENERGIA</td></tr>' +
+    '</table>' +
+    '<div class="pfields">' +
+    '<p>Número deste telefone: <span class="fval" data-f="ramal"></span></p>' +
+    '<p>Número de série: <span class="fval" data-f="serie"></span></p>' +
+    '<p>Número MAC: <span class="fval" data-f="mac"></span></p>' +
+    '</div>' +
+    '<table class="pdesc">' +
+    '<tr><th>DESCRIÇÃO</th><th>TOTAL DE MATERIAL</th></tr>' +
+    '<tr><td>APARELHO TELEFÔNICO: GrandStream<br>Modelo: GXP1610</td><td>01 UNIDADE</td></tr>' +
+    '</table>' +
+    '<div class="pobs">' +
+    '<b>OBSERVAÇÃO:</b> Solicitamos que sejam adotadas todas as medidas necessárias para assegurar o zelo, a adequada ' +
+    'utilização e a conservação deste aparelho telefônico, o qual pertence à operadora de telefonia e está disponibilizado à ' +
+    'SEDUC/CE em decorrência de contrato firmado entre as partes, não integrando, portanto, o patrimônio do Estado. ' +
+    'Ressaltamos que, em caso de encerramento ou rescisão contratual, o referido aparelho <b>deverá ser restituído à ' +
+    'operadora</b>, em bom estado de conservação, ressalvado o desgaste natural decorrente do uso regular.' +
+    '</div>' +
+    '<div class="prec">' +
+    '<div class="rtitle">RECEBIDO POR:</div>' +
+    '<div class="sign"><div class="ln"></div><span>Nome legível (Responsável pelo recebimento)</span></div>' +
+    '<div class="sign"><div class="ln"></div><span>Assinatura</span></div>' +
+    '<div class="pdate" data-f="data"></div>' +
+    '</div>';
+}
+
+function openTermo(r) {
+  const stack = document.getElementById("paperStack");
+  stack.innerHTML = "";
+  const d = new Date();
+  const dataStr = "Maracanaú, " + d.getDate() + ", de " + MESES[d.getMonth()] + " de " + d.getFullYear();
+  const vias = ["1ª VIA – UNIDADE ESCOLAR", "2ª VIA – CREDE 1"];
+  vias.forEach(function (label) {
+    const paper = document.createElement("div");
+    paper.className = "paper";
+    paper.innerHTML = paperMarkup(label);
+    paper.querySelector('[data-f="unidade"]').textContent = r.unidade;
+    paper.querySelector('[data-f="ramal"]').textContent = r.ramal || "";
+    paper.querySelector('[data-f="serie"]').textContent = r.sn || "";
+    paper.querySelector('[data-f="mac"]').textContent = r.mac || "";
+    paper.querySelector('[data-f="data"]').textContent = dataStr;
+    stack.appendChild(paper);
+  });
+  const ov = document.getElementById("overlay");
+  ov.classList.add("open");
+  ov.setAttribute("aria-hidden", "false");
+}
+function closeTermo() {
+  const ov = document.getElementById("overlay");
+  ov.classList.remove("open");
+  ov.setAttribute("aria-hidden", "true");
+}
+
+document.getElementById("btnClose").addEventListener("click", closeTermo);
+document.getElementById("btnPrint").addEventListener("click", () => window.print());
+document.getElementById("overlay").addEventListener("click", e => { if (e.target.id === "overlay") closeTermo(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeTermo(); });
+document.getElementById("search").addEventListener("input", applyFilter);
+
+renderFilters();
+renderGroups();
+</script>
+</body>
+</html>
